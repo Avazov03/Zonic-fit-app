@@ -31,11 +31,11 @@ export default function App() {
 
   useEffect(() => {
     // Global reset once to satisfy user request for a fresh start
-    const hasReset = localStorage.getItem("globalMarketReset_v4");
+    const hasReset = localStorage.getItem("globalMarketReset_v11");
     if (!hasReset) {
       localStorage.setItem("userInventory", "[]");
       localStorage.removeItem("activeAvatarFrame");
-      localStorage.setItem("globalMarketReset_v4", "true");
+      localStorage.setItem("globalMarketReset_v11", "true");
       window.dispatchEvent(new Event('activeFrameUpdate'));
       window.dispatchEvent(new Event('storage'));
     }

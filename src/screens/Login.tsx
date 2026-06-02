@@ -1,12 +1,18 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
-import { Mail, Lock } from "lucide-react";
+import { Mail, Lock, Globe } from "lucide-react";
 
 export default function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [lang, setLang] = useState(localStorage.getItem('appLang') || "UZ");
+
+  const handleLangChange = (newLang: string) => {
+    setLang(newLang);
+    localStorage.setItem('appLang', newLang);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,6 +33,28 @@ export default function Login() {
       />
       <div className="absolute inset-0 z-0 bg-gradient-to-b from-surface/60 to-surface" />
 
+      {/* Language Selector */}
+      <div className="absolute top-6 right-6 z-50 flex items-center gap-2 bg-white/5 backdrop-blur-md rounded-full p-1 border border-white/10">
+        <button 
+          onClick={() => handleLangChange("UZ")}
+          className={`px-3 py-1.5 rounded-full text-[10px] font-black tracking-widest transition-all ${lang === 'UZ' ? 'bg-primary text-black' : 'text-white/40 hover:text-white'}`}
+        >
+          UZ
+        </button>
+        <button 
+          onClick={() => handleLangChange("RU")}
+          className={`px-3 py-1.5 rounded-full text-[10px] font-black tracking-widest transition-all ${lang === 'RU' ? 'bg-primary text-black' : 'text-white/40 hover:text-white'}`}
+        >
+          RU
+        </button>
+        <button 
+          onClick={() => handleLangChange("EN")}
+          className={`px-3 py-1.5 rounded-full text-[10px] font-black tracking-widest transition-all ${lang === 'EN' ? 'bg-primary text-black' : 'text-white/40 hover:text-white'}`}
+        >
+          EN
+        </button>
+      </div>
+
       <div className="relative z-10 flex flex-col h-full overflow-y-auto px-7 pt-20 pb-4 no-scrollbar">
         {/* Header */}
         <motion.div 
@@ -34,9 +62,11 @@ export default function Login() {
           animate={{ opacity: 1, x: 0 }}
           className="mb-12"
         >
-          <h1 className="text-xs uppercase tracking-widest text-primary mb-1 font-sans">Technical Access</h1>
+          <h1 className="text-xs uppercase tracking-widest text-primary mb-1 font-sans">
+            {lang === 'UZ' ? "Texnik Kirish" : lang === 'RU' ? "Технический Доступ" : "Technical Access"}
+          </h1>
           <h2 className="text-4xl italic-black text-white leading-none">
-            ZONIC <span className="text-white/40">Login</span>
+            ZONIC <span className="text-white/40">{lang === 'UZ' ? "KIRISH" : lang === 'RU' ? "ВХОД" : "Login"}</span>
           </h2>
         </motion.div>
 
@@ -44,7 +74,7 @@ export default function Login() {
         <form onSubmit={handleSubmit} className="flex flex-col gap-6">
           <div className="flex flex-col gap-2.5">
             <label className="text-white/30 text-[10px] uppercase tracking-[0.2em] ml-1 font-mono">
-              01. AUTH_EMAIL
+              01. {lang === 'UZ' ? "ELEKTRON POCHTA" : lang === 'RU' ? "ЭЛЕКТРОННАЯ ПОЧТА" : "AUTH_EMAIL"}
             </label>
             <div className="relative flex items-center group">
               <input
@@ -52,7 +82,7 @@ export default function Login() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full h-[60px] pl-12 pr-4 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 text-white text-sm placeholder:text-white/20 focus:border-primary/50 focus:ring-0 outline-none transition-all"
-                placeholder="ENTER EMAIL ADDRESS"
+                placeholder={lang === 'UZ' ? "EMAILNI KIRITING" : lang === 'RU' ? "ВВЕДИТЕ EMAIL" : "ENTER EMAIL ADDRESS"}
                 required
               />
               <Mail className="absolute left-4 w-5 h-5 text-white/20 group-focus-within:text-primary transition-colors pointer-events-none" />
@@ -62,7 +92,7 @@ export default function Login() {
 
           <div className="flex flex-col gap-2.5">
             <label className="text-white/30 text-[10px] uppercase tracking-[0.2em] ml-1 font-mono">
-              02. AUTH_PASSWORD
+              02. {lang === 'UZ' ? "MAXFIY PAROL" : lang === 'RU' ? "СЕКРЕТНЫЙ ПАРОЛЬ" : "AUTH_PASSWORD"}
             </label>
             <div className="relative flex items-center group">
               <input
@@ -70,30 +100,32 @@ export default function Login() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full h-[60px] pl-12 pr-4 rounded-xl bg-white/5 backdrop-blur-md border border-white/10 text-white text-sm placeholder:text-white/20 focus:border-primary/50 focus:ring-0 outline-none transition-all"
-                placeholder="ENTER PASSWORD"
+                placeholder={lang === 'UZ' ? "PAROLNI KIRITING" : lang === 'RU' ? "ВВЕДИТЕ ПАРОЛЬ" : "ENTER PASSWORD"}
                 required
               />
               <Lock className="absolute left-4 w-5 h-5 text-white/20 group-focus-within:text-primary transition-colors pointer-events-none" />
             </div>
             <div className="flex justify-end">
               <button type="button" className="text-primary/60 text-[11px] font-bold uppercase tracking-wider hover:text-primary transition-colors">
-                Forgot Password?
+                {lang === 'UZ' ? "Parolni untdingizmi?" : lang === 'RU' ? "Забыли пароль?" : "Forgot Password?"}
               </button>
             </div>
           </div>
 
           <button
             type="submit"
-            className="w-full h-[60px] bg-primary text-black italic-black text-sm rounded-full shadow-[0_0_20px_rgba(204,255,0,0.2)] active:scale-[0.97] transition-all mt-4 tracking-widest"
+            className="w-full h-[60px] bg-primary text-black italic-black text-sm rounded-full shadow-[0_0_20px_rgba(204,255,0,0.2)] active:scale-[0.97] transition-all mt-4 tracking-widest uppercase"
           >
-            AUTHORIZE ACCESS
+            {lang === 'UZ' ? "TIZIMGA KIRISH" : lang === 'RU' ? "ВОЙТИ В СИСТЕМУ" : "AUTHORIZE ACCESS"}
           </button>
         </form>
 
         {/* Divider */}
         <div className="flex items-center gap-4 my-4">
           <div className="h-[1px] flex-1 bg-white/5" />
-          <span className="text-white/20 text-[10px] font-mono tracking-[0.3em]">OR_CONNECT</span>
+          <span className="text-white/20 text-[10px] font-mono tracking-[0.3em]">
+            {lang === 'UZ' ? "YOKI" : "OR_CONNECT"}
+          </span>
           <div className="h-[1px] flex-1 bg-white/5" />
         </div>
 
@@ -105,15 +137,15 @@ export default function Login() {
             <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="currentColor" opacity="0.6" />
             <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="currentColor" opacity="0.6" />
           </svg>
-          Google orqali kirish
+          {lang === 'UZ' ? "Google orqali kirish" : "Sign in with Google"}
         </button>
 
         {/* Footer */}
         <div className="mt-auto pt-4 pb-2 text-center">
           <p className="text-white/40 text-xs font-medium uppercase tracking-wider">
-            No account? 
+            {lang === 'UZ' ? "Hisobingiz yo'qmi?" : "No account?"} 
             <Link to="/register" className="text-primary font-bold ml-2 hover:underline transition-all">
-              Register Now
+              {lang === 'UZ' ? "Ro'yxatdan O'tish" : "Register Now"}
             </Link>
           </p>
         </div>

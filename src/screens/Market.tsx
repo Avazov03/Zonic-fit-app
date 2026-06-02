@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { 
   ArrowLeft, Coins, Search, Filter, Plus, ArrowRight,
   Swords, Image as ImageIcon, Palette, Smile, Shield, Award,
-  Check, X, ShieldAlert, CreditCard, ShoppingBag, Sparkles
+  Check, X, ShieldAlert, CreditCard, ShoppingBag, Sparkles, Target
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "../components/Toaster";
@@ -41,7 +41,7 @@ const PRODUCTS = [
   {
     id: "a2",
     categoryId: "avatar",
-    name: "Olovli Ramka",
+    name: "Burnt Olovli Ramka",
     description: "Profilingiz atrofida olovli effekt va uchqunlar.",
     price: 30000,
     duration: "Daimiy",
@@ -238,6 +238,39 @@ const PRODUCTS = [
     icon: Award,
     discount: null,
     type: "Bonus"
+  },
+  {
+    id: "ch_1",
+    categoryId: "challenge",
+    name: "Jamoa Urushi Chorlovi",
+    description: "Boshqa klanlarni jamoaviy yugurish urushiga chorlash chiptasi.",
+    price: 1500,
+    duration: "1 marta",
+    icon: Swords,
+    discount: "POPULYAR",
+    type: "Chorlov"
+  },
+  {
+    id: "ch_2",
+    categoryId: "challenge",
+    name: "Yakkama-yakka Duel",
+    description: "Istalgan do'stingizni 5km masofaga duelga chorlash imkoniyati.",
+    price: 500,
+    duration: "1 marta",
+    icon: Target,
+    discount: null,
+    type: "Duel"
+  },
+  {
+    id: "ch_3",
+    categoryId: "challenge",
+    name: "Hududiy Boss Chorlovi",
+    description: "Hudud egasini taxtdan ag'darish uchun rasmiy chorlov sertifikati.",
+    price: 2500,
+    duration: "1 marta",
+    icon: ShieldAlert,
+    discount: "MEGA",
+    type: "Boss"
   }
 ];
 

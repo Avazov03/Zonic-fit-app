@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { cn } from "@/src/lib/utils";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export default function BottomNav() {
   const navigate = useNavigate();
@@ -10,20 +11,21 @@ export default function BottomNav() {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const isMapPage = location.pathname === "/map";
   const isActiveRunPage = location.pathname === "/active-run";
+  const { t } = useLanguage();
 
   if (isActiveRunPage) return null;
 
   const navItems = [
-    { icon: ShoppingBag, label: "Market", path: "/market" },
-    { icon: MessageCircle, label: "Hamjamiyat", path: "/feed" },
+    { icon: ShoppingBag, label: t("nav.market"), path: "/market" },
+    { icon: MessageCircle, label: t("nav.feed"), path: "/feed" },
     { 
       icon: isMapPage ? Play : Home, 
-      label: isMapPage ? "START" : "HOME", 
+      label: isMapPage ? "START" : t("nav.map"), 
       path: "/map", 
       isCenter: true 
     },
     { icon: Trophy, label: "Reyting", path: "/leaderboard" },
-    { icon: Users, label: "Jamoa", path: "/clan" },
+    { icon: Users, label: t("nav.clan"), path: "/clan" },
   ];
 
   const handleCenterClick = (e: React.MouseEvent) => {
@@ -71,13 +73,13 @@ export default function BottomNav() {
             key={item.path}
             to={item.path}
             className={cn(
-              "flex flex-col items-center justify-center gap-1 flex-1 py-1 transition-all",
+              "flex flex-col items-center justify-center gap-1 flex-1 py-1 transition-all overflow-hidden",
               isActive ? "text-primary scale-105" : "text-white/30 hover:text-white"
             )}
           >
-            <item.icon className={cn("transition-all", isActive ? "w-[22px] h-[22px]" : "w-[20px] h-[20px]")} />
+            <item.icon className={cn("transition-all flex-shrink-0", isActive ? "w-[22px] h-[22px]" : "w-[20px] h-[20px]")} />
             <span className={cn(
-              "font-bold uppercase tracking-tighter transition-all",
+              "font-bold uppercase tracking-tighter transition-all truncate w-full text-center px-0.5",
               isActive ? "text-[10px] opacity-100" : "text-[9px] opacity-60"
             )}>
               {item.label}

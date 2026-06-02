@@ -50,7 +50,7 @@ export const PaymentSimulation: React.FC<PaymentSimulationProps> = ({
               </button>
             </div>
 
-            <div className="bg-primary/5 border border-primary/10 rounded-2xl p-4 mb-8 flex items-center justify-between">
+            <div className="bg-primary/5 border border-primary/10 rounded-2xl p-4 mb-4 flex items-center justify-between">
               <div>
                 <p className="text-[10px] uppercase tracking-widest text-white/40 mb-1">Mahsulot</p>
                 <p className="text-sm font-bold text-white capitalize">{productName}</p>
@@ -60,6 +60,10 @@ export const PaymentSimulation: React.FC<PaymentSimulationProps> = ({
                 <p className="text-lg font-black text-primary">{Number(amount).toLocaleString()} UZS</p>
               </div>
             </div>
+
+            <p className="text-[10px] text-center text-white/40 uppercase tracking-widest mb-4">
+              To'lov uchun karta raqamiga <span className="text-primary">8600</span> bilan boshlanuvchi istalgan raqamni kiriting
+            </p>
 
             <div className="space-y-4 mb-8">
               <div className="bg-white/5 p-4 rounded-xl border border-white/10 mb-4">

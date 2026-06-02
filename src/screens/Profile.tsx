@@ -28,6 +28,24 @@ import { AvatarFrame } from "../components/AvatarFrame";
 import { TacticalSparkline } from "../components/TacticalSparkline";
 import { WeeklyProgress } from "../components/WeeklyProgress";
 
+// Custom SVG Icons for Mars and Venus
+const MarsIcon = ({ className }: { className?: string }) => (
+  <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="10" cy="14" r="5" />
+    <line x1="13.54" y1="10.46" x2="21" y2="3" />
+    <line x1="16" y1="3" x2="21" y2="3" />
+    <line x1="21" y1="3" x2="21" y2="8" />
+  </svg>
+);
+
+const VenusIcon = ({ className }: { className?: string }) => (
+  <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="10" r="5" />
+    <line x1="12" y1="15" x2="12" y2="22" />
+    <line x1="9" y1="19" x2="15" y2="19" />
+  </svg>
+);
+
 const STATS_CARDS = [
   {
     id: "distance",
@@ -3528,7 +3546,7 @@ const ConfigSelectModal = ({
                           : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
                       )}
                     >
-                      <User className="w-8 h-8" />
+                      {gen === "Erkak" ? <MarsIcon className="w-8 h-8" /> : <VenusIcon className="w-8 h-8" />}
                       <span>{gen}</span>
                     </button>
                   ))}
@@ -4061,7 +4079,7 @@ const EditProfileModal = ({
                               type="button"
                               onClick={() => setGender(tab)}
                               className={cn(
-                                "flex-1 relative flex flex-col items-center justify-center transition-colors duration-300 rounded-xl",
+                                "flex-1 relative flex flex-col items-center justify-center gap-1 transition-colors duration-300 rounded-xl",
                                 gender === tab ? "text-black" : "text-white/40 hover:text-white"
                               )}
                             >
@@ -4073,7 +4091,10 @@ const EditProfileModal = ({
                                   style={{ borderRadius: 12 }}
                                 />
                               )}
-                              <span className="text-[10px] font-black uppercase tracking-widest relative z-10">{tab}</span>
+                              <div className="flex items-center gap-1 relative z-10">
+                                {tab === "Erkak" ? <MarsIcon className="w-3.5 h-3.5" /> : <VenusIcon className="w-3.5 h-3.5" />}
+                                <span className="text-[10px] font-black uppercase tracking-widest">{tab}</span>
+                              </div>
                             </button>
                           ))}
                         </div>
@@ -5992,7 +6013,7 @@ export default function Profile() {
   const [settings, setSettings] = useState({
     units: 'km',
     weightUnit: 'kg',
-    language: 'uz',
+    language: (localStorage.getItem('appLang') || 'UZ').toLowerCase(),
     ghostMode: false,
     privateProfile: false,
     biometricLock: false,
@@ -9241,7 +9262,11 @@ export default function Profile() {
         isOpen={isLanguageModalOpen}
         onClose={() => setIsLanguageModalOpen(false)}
         currentLang={settings.language}
-        onSelect={(code) => setSettings(s => ({ ...s, language: code }))}
+        onSelect={(code) => {
+          setSettings(s => ({ ...s, language: code }));
+          localStorage.setItem('appLang', code.toUpperCase());
+          window.dispatchEvent(new Event('languageChange'));
+        }}
       />
 
       <LegalModal 

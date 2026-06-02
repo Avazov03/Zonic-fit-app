@@ -1,6 +1,11 @@
 import React, { useState, useRef } from "react";
-import { motion } from "motion/react";
-import { Search, Bell, MoreHorizontal, Heart, MessageCircle, Share2, Bookmark } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+import { 
+  Search, Bell, MoreHorizontal, Heart, MessageCircle, 
+  Share2, Bookmark, Plus, Swords, Target, ShieldAlert,
+  ChevronRight
+} from "lucide-react";
+import { toast } from "../components/Toaster";
 import { useNavigate } from "react-router-dom";
 import BottomNav from "@/src/components/BottomNav";
 import { AvatarFrame } from "@/src/components/AvatarFrame";
@@ -50,9 +55,39 @@ const POSTS = [
   },
 ];
 
+const CHALLENGES = [
+  {
+    id: 1,
+    title: "YUNUSOBOD QAMALI",
+    type: "TEAM_WAR",
+    clans: [
+      { name: "ZONIC ELITE", avatar: "/badges/avazov.JPG", color: "#CCFF00" },
+      { name: "SKY RUNNERS", avatar: "https://api.dicebear.com/7.x/identicon/svg?seed=sky", color: "#00F0FF" }
+    ],
+    timeLeft: "04:22:15",
+    status: "ACTIVE",
+    desc: "Yunusobod hududini egallash uchun 48 soatlik yugurish marafoni.",
+    participants: 45
+  },
+  {
+    id: 2,
+    title: "TEZKOR DUEL",
+    type: "PVP",
+    users: [
+      { name: "AVAZOV_FIT", avatar: "/badges/avazov.JPG", color: "#CCFF00" },
+      { name: "SARDOR_RUN", avatar: "https://api.dicebear.com/7.x/pixel-art/svg?seed=sardor", color: "#FF5E00" }
+    ],
+    distance: "5.0 KM",
+    status: "WAITING",
+    desc: "Kim 5km masofani birinchi bo'lib tugatadi?",
+    reward: "500 COINS"
+  }
+];
+
 export default function Feed() {
   const navigate = useNavigate();
   const activeFrame = useActiveFrame();
+  const [activeTab, setActiveTab] = useState("ALL_FEED");
   const [isHeaderCollapsed, setIsHeaderCollapsed] = useState(false);
   const scrollAccumulator = useRef(0);
   const lastScrollY = useRef(0);
@@ -129,12 +164,13 @@ export default function Feed() {
         {["ALL_FEED", "FRIENDS", "JAMOA_URUSHLARI"].map((tab, i) => (
           <button
             key={tab}
+            onClick={() => setActiveTab(tab)}
             className={`flex-1 py-3 text-[10px] font-mono tracking-widest transition-colors relative ${
-              i === 0 ? "text-primary" : "text-white/30 hover:text-white"
+              activeTab === tab ? "text-primary" : "text-white/30 hover:text-white"
             }`}
           >
             {tab}
-            {i === 0 && <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-primary shadow-[0_0_10px_rgba(204,255,0,0.5)]" />}
+            {activeTab === tab && <motion.div layoutId="feedTab" className="absolute bottom-0 left-0 right-0 h-[2px] bg-primary shadow-[0_0_10px_rgba(204,255,0,0.5)]" />}
           </button>
         ))}
       </div>
@@ -144,7 +180,120 @@ export default function Feed() {
         className="flex-1 overflow-y-auto pb-32 no-scrollbar"
         onScroll={handleScroll}
       >
-        {POSTS.map((post) => (
+        <AnimatePresence mode="wait">
+          {activeTab === "JAMOA_URUSHLARI" ? (
+            <motion.div 
+              key="challenges"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              className="p-5 space-y-6"
+            >
+              {CHALLENGES.map((challenge) => (
+                <div key={challenge.id} className="relative group overflow-hidden rounded-3xl bg-card border border-white/5 shadow-2xl p-6">
+                  {/* Decorative Glow */}
+                  <div className="absolute -top-10 -right-10 w-32 h-32 bg-primary/10 blur-[50px] rounded-full group-hover:bg-primary/20 transition-colors" />
+                  
+                  {/* Header */}
+                  <div className="flex justify-between items-start mb-8">
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="px-2 py-0.5 rounded-md bg-primary/10 border border-primary/20 text-[9px] font-black text-primary uppercase tracking-widest">
+                          {challenge.type}
+                        </span>
+                        {challenge.status === "ACTIVE" && (
+                          <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-red-500/10 border border-red-500/20 text-[9px] font-black text-red-500 uppercase tracking-widest">
+                            <span className="w-1 h-1 rounded-full bg-red-500 animate-pulse" />
+                            LIVE
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="text-lg italic-black text-white uppercase tracking-tighter">{challenge.title}</h3>
+                    </div>
+                    {challenge.timeLeft && (
+                      <div className="text-right">
+                        <p className="text-[10px] font-mono text-white/30 uppercase tracking-widest mb-0.5">Time Left</p>
+                        <p className="text-xs font-black text-white font-mono">{challenge.timeLeft}</p>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* VS Section */}
+                  <div className="flex items-center justify-between mb-8 px-4">
+                    {challenge.type === "TEAM_WAR" ? (
+                      <>
+                        <div className="flex flex-col items-center gap-3">
+                          <div className="w-16 h-16 rounded-2xl bg-white/5 border-2 border-white/10 p-1 flex items-center justify-center relative overflow-hidden group-hover:border-primary/50 transition-colors">
+                            <img src={challenge.clans![0].avatar} className="w-full h-full object-cover rounded-xl" />
+                          </div>
+                          <span className="text-[9px] font-black text-white/60 uppercase tracking-widest truncate w-20 text-center">{challenge.clans![0].name}</span>
+                        </div>
+                        
+                        <div className="flex flex-col items-center">
+                          <div className="text-2xl italic-black text-primary/20 group-hover:text-primary transition-colors">VS</div>
+                          <div className="mt-2 text-[8px] font-mono text-white/20 uppercase tracking-widest">{challenge.participants} REG</div>
+                        </div>
+
+                        <div className="flex flex-col items-center gap-3">
+                          <div className="w-16 h-16 rounded-2xl bg-white/5 border-2 border-white/10 p-1 flex items-center justify-center relative overflow-hidden">
+                            <img src={challenge.clans![1].avatar} className="w-full h-full object-cover rounded-xl" />
+                          </div>
+                          <span className="text-[9px] font-black text-white/60 uppercase tracking-widest truncate w-20 text-center">{challenge.clans![1].name}</span>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="flex flex-col items-center gap-3">
+                          <AvatarFrame src={challenge.users![0].avatar} frameId={null} size="lg" />
+                          <span className="text-[9px] font-black text-white/60 uppercase tracking-widest truncate w-20 text-center">{challenge.users![0].name}</span>
+                        </div>
+                        
+                        <div className="flex flex-col items-center">
+                          <div className="text-2xl italic-black text-primary/20 group-hover:text-primary transition-colors">VS</div>
+                          <div className="mt-2 text-[8px] font-mono text-white/20 uppercase tracking-widest">{challenge.distance}</div>
+                        </div>
+
+                        <div className="flex flex-col items-center gap-3">
+                          <AvatarFrame src={challenge.users![1].avatar} frameId={null} size="lg" />
+                          <span className="text-[9px] font-black text-white/60 uppercase tracking-widest truncate w-20 text-center">{challenge.users![1].name}</span>
+                        </div>
+                      </>
+                    )}
+                  </div>
+
+                  {/* Desc */}
+                  <p className="text-[11px] text-white/40 mb-6 leading-relaxed uppercase font-bold tracking-tight text-center">
+                    {challenge.desc}
+                  </p>
+
+                  {/* Actions */}
+                  <div className="flex gap-3">
+                    <button className="flex-1 h-12 rounded-xl bg-white/5 border border-white/10 text-[10px] font-black uppercase tracking-[0.2em] text-white/40 hover:text-white transition-all active:scale-95">
+                      DETAILS
+                    </button>
+                    <button 
+                      onClick={() => toast.success("Challange qabul qilindi!")}
+                      className="flex-[2] h-12 rounded-xl bg-primary text-black text-[10px] font-black uppercase tracking-[0.2em] shadow-[0_10px_20px_rgba(204,255,0,0.15)] hover:shadow-[0_10px_30px_rgba(204,255,0,0.3)] transition-all active:scale-95"
+                    >
+                      BATTLE JOIN
+                    </button>
+                  </div>
+                </div>
+              ))}
+
+              <button className="w-full py-8 rounded-[40px] border-2 border-dashed border-white/5 flex flex-col items-center justify-center gap-3 text-white/20 hover:text-primary hover:border-primary/20 transition-all group">
+                <Plus className="w-8 h-8 group-hover:scale-125 transition-transform" />
+                <span className="text-[10px] font-black uppercase tracking-[0.3em]">CHORLOV YARATISH</span>
+              </button>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="feed"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 20 }}
+            >
+              {POSTS.map((post) => (
           <article key={post.id} className="border-b border-white/5 p-5 flex flex-col pb-8">
             {/* User Info */}
             <div className="flex items-center justify-between mb-4">
@@ -235,7 +384,10 @@ export default function Feed() {
             </div>
           </article>
         ))}
-      </main>
+      </motion.div>
+    )}
+  </AnimatePresence>
+</main>
 
       <BottomNav />
     </div>

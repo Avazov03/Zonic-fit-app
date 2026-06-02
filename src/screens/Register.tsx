@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import { Mail, Lock, User, ChevronRight, Eye, EyeOff, Bolt } from "lucide-react";
@@ -6,6 +6,12 @@ import { Mail, Lock, User, ChevronRight, Eye, EyeOff, Bolt } from "lucide-react"
 export default function Register() {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [lang, setLang] = useState(localStorage.getItem('appLang') || "UZ");
+
+  const handleLangChange = (newLang: string) => {
+    setLang(newLang);
+    localStorage.setItem('appLang', newLang);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,6 +31,28 @@ export default function Register() {
         />
       </div>
 
+      {/* Language Selector */}
+      <div className="absolute top-6 right-6 z-50 flex items-center gap-2 bg-white/5 backdrop-blur-md rounded-full p-1 border border-white/10">
+        <button 
+          onClick={() => handleLangChange("UZ")}
+          className={`px-3 py-1.5 rounded-full text-[10px] font-black tracking-widest transition-all ${lang === 'UZ' ? 'bg-primary text-black' : 'text-white/40 hover:text-white'}`}
+        >
+          UZ
+        </button>
+        <button 
+          onClick={() => handleLangChange("RU")}
+          className={`px-3 py-1.5 rounded-full text-[10px] font-black tracking-widest transition-all ${lang === 'RU' ? 'bg-primary text-black' : 'text-white/40 hover:text-white'}`}
+        >
+          RU
+        </button>
+        <button 
+          onClick={() => handleLangChange("EN")}
+          className={`px-3 py-1.5 rounded-full text-[10px] font-black tracking-widest transition-all ${lang === 'EN' ? 'bg-primary text-black' : 'text-white/40 hover:text-white'}`}
+        >
+          EN
+        </button>
+      </div>
+
       <div className="relative z-20 flex flex-col h-full overflow-y-auto px-7 pt-20 pb-4 no-scrollbar">
         {/* Welcome Text */}
         <motion.div 
@@ -34,21 +62,23 @@ export default function Register() {
           className="mb-10"
         >
           <h2 className="text-white text-3xl font-black leading-tight tracking-tight italic-black mb-2 uppercase">
-            ZONIC GA <span className="text-primary">QO'SHILING</span>
+            ZONIC GA <span className="text-primary">{lang === 'UZ' ? "QO'SHILING" : lang === 'RU' ? "ПРИСОЕДИНЯЙТЕСЬ" : "JOIN"}</span>
           </h2>
-          <p className="text-white/60 text-sm font-medium uppercase tracking-widest font-mono">Sayohatni bugun boshlang</p>
+          <p className="text-white/60 text-sm font-medium uppercase tracking-widest font-mono">
+            {lang === 'UZ' ? "Sayohatni bugun boshlang" : lang === 'RU' ? "Начните свое путешествие" : "Start your journey today"}
+          </p>
         </motion.div>
 
         {/* Registration Form */}
         <form onSubmit={handleSubmit} className="space-y-5 flex-1">
           <div className="flex flex-col gap-1.5">
             <label className="text-white/40 text-[10px] font-bold uppercase tracking-[0.2em] ml-1 font-mono">
-              01. ISM VA FAMILIYA
+              01. {lang === 'UZ' ? "ISM VA FAMILIYA" : lang === 'RU' ? "ИМЯ И ФАМИЛИЯ" : "FULL NAME"}
             </label>
             <div className="relative group">
               <input 
                 className="w-full bg-white/5 backdrop-blur-md border border-white/10 rounded-xl py-4 pl-12 pr-4 text-white placeholder:text-white/20 focus:outline-none focus:border-primary/50 transition-all text-sm" 
-                placeholder="ISM VA FAMILIYANGIZNI KIRITING" 
+                placeholder={lang === 'UZ' ? "ISM VA FAMILIYANGIZNI KIRITING" : lang === 'RU' ? "ВВЕДИТЕ ИМЯ И ФАМИЛИЮ" : "ENTER FULL NAME"} 
                 type="text"
                 required
               />
@@ -58,7 +88,7 @@ export default function Register() {
 
           <div className="flex flex-col gap-1.5">
             <label className="text-white/40 text-[10px] font-bold uppercase tracking-[0.2em] ml-1 font-mono">
-              02. ELEKTRON POCHTA
+              02. {lang === 'UZ' ? "ELEKTRON POCHTA" : lang === 'RU' ? "ЭЛЕКТРОННАЯ ПОЧТА" : "EMAIL ADDRESS"}
             </label>
             <div className="relative group">
               <input 
@@ -73,7 +103,7 @@ export default function Register() {
 
           <div className="flex flex-col gap-1.5">
             <label className="text-white/40 text-[10px] font-bold uppercase tracking-[0.2em] ml-1 font-mono">
-              03. MAXFIY PAROL
+              03. {lang === 'UZ' ? "MAXFIY PAROL" : lang === 'RU' ? "СЕКРЕТНЫЙ ПАРОЛЬ" : "PASSWORD"}
             </label>
             <div className="relative group">
               <input 
@@ -97,7 +127,7 @@ export default function Register() {
             className="w-full bg-primary hover:bg-primary/90 text-black font-black py-4 rounded-xl transition-all shadow-lg shadow-primary/20 text-sm uppercase tracking-[0.2em] mt-6 flex items-center justify-center gap-2 active:scale-[0.98]" 
             type="submit"
           >
-            RO'YXATDAN O'TISH
+            {lang === 'UZ' ? "RO'YXATDAN O'TISH" : lang === 'RU' ? "ЗАРЕГИСТРИРОВАТЬСЯ" : "REGISTER"}
             <ChevronRight className="w-5 h-5" />
           </button>
         </form>
@@ -108,7 +138,7 @@ export default function Register() {
             <div className="w-full border-t border-white/5"></div>
           </div>
           <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-[0.3em]">
-            <span className="bg-surface px-4 text-white/20 rounded-full">Yoki</span>
+            <span className="bg-surface px-4 text-white/20 rounded-full">{lang === 'UZ' ? "Yoki" : lang === 'RU' ? "Или" : "OR"}</span>
           </div>
         </div>
 
@@ -120,15 +150,15 @@ export default function Register() {
             <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="currentColor" opacity="0.6" />
             <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="currentColor" opacity="0.6" />
           </svg>
-          Google orqali kirish
+          {lang === 'UZ' ? "Google orqali kirish" : lang === 'RU' ? "Войти через Google" : "Sign in with Google"}
         </button>
 
         {/* Footer Link */}
         <div className="mt-10 text-center">
           <p className="text-white/30 text-xs font-medium uppercase tracking-widest">
-            Hisobingiz bormi? 
+            {lang === 'UZ' ? "Hisobingiz bormi?" : lang === 'RU' ? "Уже есть аккаунт?" : "Already have an account?"} 
             <Link to="/login" className="text-primary font-bold hover:underline ml-2">
-              Kirish
+              {lang === 'UZ' ? "Kirish" : lang === 'RU' ? "Войти" : "Login"}
             </Link>
           </p>
         </div>

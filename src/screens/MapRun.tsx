@@ -184,7 +184,7 @@ export default function MapRun() {
       name: def.ownerName, 
       avatar: def.ownerName === "Avazov_fit" ? "/badges/avazov.JPG" : `https://api.dicebear.com/7.x/avataaars/svg?seed=${def.ownerName}`, 
       level: def.level,
-      frame: def.ownerName === "Avazov_fit" ? activeAvatarFrame : null
+      frame: (def.ownerName === "Avazov_fit" && activeAvatarFrame) ? activeAvatarFrame : null
     },
     polygon: generateHexagon(def.center as [number, number], 0.015)
   }));
