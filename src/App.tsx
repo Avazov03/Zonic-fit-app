@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { CustomToaster } from "./components/Toaster";
 import { cn } from "@/src/lib/utils";
 import Login from "./screens/Login";
@@ -42,36 +42,46 @@ export default function App() {
   }, []);
 
   return (
+    <Router>
+      <AppFrame activeTheme={activeTheme} />
+    </Router>
+  );
+}
+
+function AppFrame({ activeTheme }: { activeTheme: string | null }) {
+  const location = useLocation();
+  const isLandingPage = location.pathname === "/store/watch" || location.pathname === "/";
+
+  return (
     <div className={cn(
       "flex h-screen w-full items-center justify-center bg-[#050505] overflow-hidden",
       activeTheme === 't1' && "theme-cyberpunk"
     )}>
       <div className={cn(
-        "relative h-full w-full max-w-[430px] overflow-hidden bg-surface flex flex-col shadow-2xl transform-none",
+        "relative h-full w-full overflow-hidden bg-surface flex flex-col shadow-2xl transform-none",
+        !isLandingPage && "max-w-[430px]",
         activeTheme === 't1' && "theme-cyberpunk"
       )} style={{ transform: 'translate3d(0,0,0)' }}>
-        <Router>
-          <CustomToaster />
-          <Routes>
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/onboarding" element={<Onboarding />} />
-            <Route path="/feed" element={<Feed />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/user/:userId" element={<UserProfile />} />
-            <Route path="/leaderboard" element={<Leaderboard />} />
-            <Route path="/map" element={<MapRun />} />
-            <Route path="/active-run" element={<ActiveRun />} />
-            <Route path="/stats" element={<StatsPlaceholder />} />
-            <Route path="/clan" element={<Clan />} />
-            <Route path="/market" element={<Market />} />
-            <Route path="/plan/:id" element={<PlanDetail />} />
-            <Route path="/event/:id" element={<EventDetail />} />
-            <Route path="/news/:id" element={<NewsDetail />} />
-            <Route path="/store/watch" element={<WatchPromo />} />
-            <Route path="/" element={<Navigate to="/login" replace />} />
-          </Routes>
-        </Router>
+        <CustomToaster />
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/onboarding" element={<Onboarding />} />
+          <Route path="/feed" element={<Feed />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/user/:userId" element={<UserProfile />} />
+          <Route path="/leaderboard" element={<Leaderboard />} />
+          <Route path="/map" element={<MapRun />} />
+          <Route path="/active-run" element={<ActiveRun />} />
+          <Route path="/stats" element={<StatsPlaceholder />} />
+          <Route path="/clan" element={<Clan />} />
+          <Route path="/market" element={<Market />} />
+          <Route path="/plan/:id" element={<PlanDetail />} />
+          <Route path="/event/:id" element={<EventDetail />} />
+          <Route path="/news/:id" element={<NewsDetail />} />
+          <Route path="/store/watch" element={<WatchPromo />} />
+          <Route path="/" element={<Navigate to="/store/watch" replace />} />
+        </Routes>
       </div>
     </div>
   );
